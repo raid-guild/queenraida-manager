@@ -15,37 +15,38 @@
   },
   "server": {
     "dir": "dist/server",
-    "entry": "index.cjs"
-  },
-  "menu": {
-    "items": [
-      {
-        "label": "Create a new post",
-        "description": "queenraida-manager",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/post-create"
+    "entry": "index.cjs",
+    "externalEndpoints": {
+      "createPost": {
+        "endpoint": "/external/post",
+        "scopes": ["global"]
       },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
+      "createComment": {
+        "endpoint": "/external/comment",
+        "scopes": ["global"]
+      },
+      "moderatePost": {
+        "endpoint": "/external/moderate/post",
+        "scopes": ["global"]
+      },
+      "moderateComment": {
+        "endpoint": "/external/moderate/comment",
+        "scopes": ["global"]
       }
-    ]
+    }
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
-  },
-  "triggers": {
-    "onAppInstall": "/internal/triggers/on-app-install"
+  "permissions": {
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    },
+    "redis": true
   },
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
   },
   "dev": {
-    "subreddit": "queenraida_manage_dev"
+    "subreddit": "Veydrift"
   }
 }

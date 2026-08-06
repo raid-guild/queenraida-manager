@@ -1,20 +1,36 @@
 import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
-import { createServer, getServerPort } from '@devvit/web/server';
+import { context, createServer, getServerPort } from '@devvit/web/server';
 import { api } from './routes/api';
-import { forms } from './routes/forms';
-import { menu } from './routes/menu';
-import { triggers } from './routes/triggers';
+import { external } from './routes/external';
+import { ALLOWED_SUBREDDIT, isAllowedSubreddit } from './security/policy';
 
 const app = new Hono();
-const internal = new Hono();
 
-internal.route('/menu', menu);
-internal.route('/form', forms);
-internal.route('/triggers', triggers);
+app.use('*', async (c, next) => {
+  if (!isAllowedSubreddit(context.subredditName)) {
+    return c.json(
+      {
+        status: 'error',
+        message: `This app is restricted to r/${ALLOWED_SUBREDDIT}`,
+      },
+      403
+    );
+  }
+
+  await next();
+});
 
 app.route('/api', api);
-app.route('/internal', internal);
+app.route('/external', external);
+
+app.onError((error, c) => {
+  console.error('Unhandled server error', error);
+  return c.json(
+    { status: 'error', message: 'The request could not be completed' },
+    500
+  );
+});
 
 serve({
   fetch: app.fetch,
