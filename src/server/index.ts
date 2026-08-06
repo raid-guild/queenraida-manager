@@ -3,6 +3,7 @@ import { serve } from '@hono/node-server';
 import { context, createServer, getServerPort } from '@devvit/web/server';
 import { api } from './routes/api';
 import { external } from './routes/external';
+import { menu } from './routes/menu';
 import { ALLOWED_SUBREDDIT, isAllowedSubreddit } from './security/policy';
 
 const app = new Hono();
@@ -23,6 +24,7 @@ app.use('*', async (c, next) => {
 
 app.route('/api', api);
 app.route('/external', external);
+app.route('/internal/menu', menu);
 
 app.onError((error, c) => {
   console.error('Unhandled server error', error);

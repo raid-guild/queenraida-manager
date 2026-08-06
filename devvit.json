@@ -42,6 +42,17 @@
     },
     "redis": true
   },
+  "menu": {
+    "items": [
+      {
+        "label": "Create Queen Raida Manager dashboard",
+        "description": "Create or open the agent gateway status post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/dashboard-create"
+      }
+    ]
+  },
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
